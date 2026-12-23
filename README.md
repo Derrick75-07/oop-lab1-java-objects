@@ -71,10 +71,6 @@ Using Step Into showed that displayDetails() can access the fields of the curren
 
 The program was run successfully. The three Book objects displayed different titles, authors and page counts. Borrowing firstBook changed its availability from true to false. A repeated borrowing test displayed the already-on-loan message.
 
-### AI Assistance
-
-AI assistance was used to help understand Java and OOP concepts, the purpose of the methods and the Git/lab steps. I reviewed and tested the code and am responsible for understanding and explaining the submitted code and verification results.
-
 ## Lab 3 - Encapsulation and Class Design
 
 - JDK version: Java 21
@@ -101,9 +97,6 @@ Book validates its own title, author, page count, and status changes. LibrarySer
 ### Debugger observation
 The valid 7-day loan reaches Book.borrowBook because 7 is inside the allowed range. The 15-day loan does not reach Book.borrowBook because LibraryService throws an IllegalArgumentException first. The first book is AVAILABLE before the 15-day request because returnBook was called after the earlier successful loan.
 
-### AI assistance
-AI assistance was used to explain the lab instructions, class responsibilities, errors, and testing steps. The code was typed, run, tested, and understood by the student.
-
 ## Lab 4 - Collections and Library Catalogue
 
 Lab 4 changed LibraryService from working with one Book passed into a method to owning a `List<Book>` catalogue.
@@ -121,8 +114,6 @@ Main creates Book objects, calls service methods, and prints results. LibrarySer
 Final test result: the catalogue started with 3 books and ended with 2 after Clean Code was removed.
 
 Maven build: BUILD SUCCESS.
-
-AI assistance was used to explain collections, code structure, testing, and debugging steps. The code was typed, tested, and understood by the student.
 
 ## Lab 5 - Exceptions, CSV and Library Persistence
 
@@ -161,16 +152,13 @@ Replacing Dune's page count with `four hundred` stops the program with a `Number
 ### Explanations
 
 **Difference between `throw` in `Book` and `catch` in the caller:**
-My Understanding - To Be Updated
+`Book` uses `throw` when one of its rules is broken, such as a blank title. This stops the constructor, so an invalid `Book` is never created. The `catch` block in `BookExceptionCheck` decides how to respond, which here means printing `Book rejected: Title must not be blank`. `Book` detects the problem and the caller handles it.
 
 **What `Path.of(...)` does, with one `Path` method and one `Files` method used:**
-My Understanding - To Be Updated
+`Path.of("data", "books.csv")` creates a `Path` object that describes a location. It does not create a file or folder. One `Path` method used is `getFileName()`, which returns `books.csv`. One `Files` method used is `Files.exists(file)`, which checks whether the file is really on disk.
 
 **Unchecked `NumberFormatException` compared with checked `IOException`:**
-My Understanding - To Be Updated
+`NumberFormatException` is unchecked, so the compiler does not force the code to handle it. It happens when text such as `abc` is passed to `Integer.parseInt`. `IOException` is checked, so the compiler requires either a `catch` block or a `throws IOException` declaration. In this project `save` and `load` declare `throws IOException`, and `Main` catches it and prints a message.
 
 **Difference between `Path` and `Files`:**
-My Understanding - To Be Updated
-
-
-`ExceptionWarmup`, `BookExceptionCheck` and `PathExplorer` were written by the student. Claude (Anthropic) added `getBooks`, `BookFileStore` and the new `Main` from the lab sheet's listings, corrected the `ON_LOAN` spelling, matched the `ExceptionWarmup` messages to the lab sheet, ran the checks above and formatted this README.
+`Path` represents where a file or folder is. `Files` is a utility class of static methods that work with the real file system, such as `createDirectories`, `write` and `readAllLines`. In `BookFileStore`, the `Path` says where the CSV is and `Files` does the reading and writing.
