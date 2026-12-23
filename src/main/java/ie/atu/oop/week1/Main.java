@@ -1,34 +1,42 @@
 package ie.atu.oop.week1;
 
+import java.io.IOException;
+import java.nio.file.Path;
+
 public class Main {
     public static void main(String[] args) {
-        Book dune = new Book("Dune", "Frank Herbert", 412);
-        Book nineteenEightyFour = new Book("1984", "George Orwell", 328);
-        Book cleanCode = new Book("Clean Code", "Robert C. Martin", 464);
-
         LibraryService service = new LibraryService();
+        BookFileStore store = new BookFileStore(Path.of("data", "books.csv"));
 
-        service.addBook(dune);
-        service.addBook(nineteenEightyFour);
-        service.addBook(cleanCode);
+        try {
+            for (Book book : store.load()) {
+                service.addBook(book);
+            }
 
-        System.out.println("Count: " + service.getBookCount());
-
-        Book found = service.findBookByTitle("Dune");
-
-        if (found != null) {
-            System.out.println("Found: " + found.getTitle());
+            System.out.println("Loaded: " + service.getBookCount());
+        } catch (IOException ex) {
+            System.out.println("Load failed: " + ex.getMessage());
+            return;
         }
 
-        System.out.println("Loan Dune: " + service.loanBook("Dune", 7));
-        System.out.println("Dune status: " + dune.getStatus());
+        if (service.getBookCount() == 0) {
+            Book dune = new Book("Dune", "Frank Herbert", 412);
+            Book cleanCode = new Book("Clean Code", "Robert C. Martin", 464);
 
-        System.out.println("Loan missing: " + service.loanBook("The Hobbit", 7));
+            service.addBook(dune);
+            service.addBook(cleanCode);
+            service.loanBook("Dune", 7);
+        }
 
-        System.out.println("Return Dune: " + service.returnBook("Dune"));
-        System.out.println("Dune status: " + dune.getStatus());
+        for (Book book : service.getBooks()) {
+            System.out.println(book.getTitle() + " - " + book.getStatus());
+        }
 
-        System.out.println("Remove Clean Code: " + service.removeBook("Clean Code"));
-        System.out.println("Final count: " + service.getBookCount());
+        try {
+            store.save(service.getBooks());
+            System.out.println("Saved: " + service.getBookCount());
+        } catch (IOException ex) {
+            System.out.println("Save failed: " + ex.getMessage());
+        }
     }
 }
