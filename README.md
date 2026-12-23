@@ -102,3 +102,39 @@ Final test result: the catalogue started with 3 books and ended with 2 after Cle
 Maven build: BUILD SUCCESS.
 
 AI assistance was used to explain collections, code structure, testing, and debugging steps. The code was typed, tested, and understood by the student.
+
+## Lab 9 - Interfaces (`ie.atu.lab9`)
+
+`Book` and `Invoice` both implement `Printable`. `DisplayService` prints every item in an `ArrayList<Printable>`.
+
+### Output
+
+```text
+Java Programming | Base price: 45.0 | Author: John Smith | Final price: 40.5
+Invoice: INV-1001 | Total: 75.0
+OOP Explained | Base price: 30.0 | Author: Jane Murphy | Final price: 27.0
+```
+
+### Reflection
+
+**1. Difference between `extends` and `implements`:**
+My Understanding - To Be Updated
+
+**2. Why `Invoice` is not a subclass of `Product`, and why both `Book` and `Invoice` can implement `Printable`:**
+My Understanding - To Be Updated
+
+**3. Why Java rejects `first.calculatePrice()` when `first` is declared as `Printable`:**
+My Understanding - To Be Updated
+
+**4. How the loop in `DisplayService` selects the correct method for each object:**
+My Understanding - To Be Updated
+
+**5. The error seen after removing the interface method from `Invoice`, and why:**
+My Understanding - To Be Updated
+
+**6. Why `Customer` could be added without modifying `DisplayService`:**
+My Understanding - To Be Updated
+
+### AI assistance
+
+Claude (Anthropic) typed up `Printable`, `Invoice`, `DisplayService`, `Main` and the `Book` change from the lab sheet's listings.
