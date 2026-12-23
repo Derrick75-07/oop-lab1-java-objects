@@ -102,3 +102,31 @@ Final test result: the catalogue started with 3 books and ended with 2 after Cle
 Maven build: BUILD SUCCESS.
 
 AI assistance was used to explain collections, code structure, testing, and debugging steps. The code was typed, tested, and understood by the student.
+
+## Lab 7 - Inheritance
+
+### Part 1 - Person and Customer (`demo` package)
+
+`Customer` extends `Person`. Run `CustomerTest` to see both ways of building a `Customer`:
+
+```text
+Customer{person=Person{name='Paul L', address='1 High Street', phoneNumber='0851234567'}, customerNumber=1001, mailingList=true}
+Customer{person=Person{name='Bob Jones', address='2 Low Street', phoneNumber='0867654321'}, customerNumber=1002, mailingList=false}
+```
+
+**Which constructor initialises the three inherited `Person` fields?**
+My Understanding - To Be Updated
+
+**Why does `second.setName("Bob Jones")` work when `Customer` has no `setName()`?**
+My Understanding - To Be Updated
+
+**What is `super.toString()` for in `Customer`?**
+My Understanding - To Be Updated
+
+### Debugger observations
+
+My Understanding - To Be Updated
+
+### AI assistance
+
+Claude (Anthropic) typed up the `demo` package from the lab sheet's listings.
