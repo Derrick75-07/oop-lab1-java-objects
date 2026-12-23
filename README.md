@@ -102,3 +102,44 @@ Final test result: the catalogue started with 3 books and ended with 2 after Cle
 Maven build: BUILD SUCCESS.
 
 AI assistance was used to explain collections, code structure, testing, and debugging steps. The code was typed, tested, and understood by the student.
+
+## Lab 8 - Polymorphism (`ie.atu.lab8`)
+
+`Book` and `Software` extend `Product` and override `toString()` and `calculatePrice()`. `ProductService` stores and totals them through `Product` references only.
+
+### Output
+
+```text
+Java Programming | Base price: 45.0 | Author: John Smith
+Final price: 40.50
+Video Editor | Base price: 80.0 | Licence: Annual
+Final price: 64.00
+Notebook | Base price: 10.0
+Final price: 10.00
+Total: 114.50
+```
+
+### Reflection
+
+**1. Reference type and object type in `Product p = new Book(...)`:**
+My Understanding - To Be Updated
+
+**2. Why `p.getAuthor()` fails to compile when `p` refers to a `Book`:**
+My Understanding - To Be Updated
+
+**3. Why `product.calculatePrice()` gives different results in the same loop:**
+My Understanding - To Be Updated
+
+**4. Purpose of `@Override` and how it helps detect mistakes:**
+My Understanding - To Be Updated
+
+**5. Why `ProductService` did not change when `Electronics` was introduced:**
+My Understanding - To Be Updated
+
+### Debugger observations
+
+My Understanding - To Be Updated
+
+### AI assistance
+
+Claude (Anthropic) typed up `Product`, `Book`, `Software`, `ProductService` and `Main` from the lab sheet's listings.
