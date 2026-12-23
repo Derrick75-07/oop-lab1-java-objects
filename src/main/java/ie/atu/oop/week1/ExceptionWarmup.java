@@ -7,16 +7,17 @@ public class ExceptionWarmup {
         Scanner sca = new Scanner(System.in);
         boolean  valid = false;
         while (!valid) {
-            System.out.println("Enter a number: ");
+            System.out.print("Enter a page count: ");
             String text = sca.nextLine();
             try {
                 int pageCount = Integer.parseInt(text);
                 valid = true;
-                System.out.println("you entered " + text);
+                System.out.println("Page count = " + pageCount);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a valid number.");
+                System.out.println("Please enter a whole number.");
             }
         }
+        System.out.println("Program continues.");
     }
 }
 

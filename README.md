@@ -172,6 +172,5 @@ My Understanding - To Be Updated
 **Difference between `Path` and `Files`:**
 My Understanding - To Be Updated
 
-### AI assistance
 
-`ExceptionWarmup`, `BookExceptionCheck` and `PathExplorer` were written by the student. Claude (Anthropic) added `getBooks`, `BookFileStore` and the new `Main` from the lab sheet's listings, corrected the `ON_LOAN` spelling, ran the checks above and formatted this README.
+`ExceptionWarmup`, `BookExceptionCheck` and `PathExplorer` were written by the student. Claude (Anthropic) added `getBooks`, `BookFileStore` and the new `Main` from the lab sheet's listings, corrected the `ON_LOAN` spelling, matched the `ExceptionWarmup` messages to the lab sheet, ran the checks above and formatted this README.
