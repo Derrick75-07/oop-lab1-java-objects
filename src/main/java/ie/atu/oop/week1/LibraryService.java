@@ -19,6 +19,7 @@ public class LibraryService {
         return books.size();
     }
 
+    @SuppressWarnings("unused")
     public List<Book> getAllBooks() {
         return new ArrayList<>(books);
     }
@@ -37,6 +38,7 @@ public class LibraryService {
         return null;
     }
 
+    @SuppressWarnings("unused")
     public boolean removeBook(String title) {
         Book book = findBookByTitle(title);
 
@@ -48,6 +50,7 @@ public class LibraryService {
         return true;
     }
 
+    @SuppressWarnings("UnusedReturnValue")
     public boolean loanBook(String title, int loanDays) {
         if (loanDays < 1 || loanDays > MAX_LOAN_DAYS) {
             throw new IllegalArgumentException("Loan days must be from 1 to 14");
@@ -63,6 +66,7 @@ public class LibraryService {
         return true;
     }
 
+    @SuppressWarnings("unused")
     public boolean returnBook(String title) {
         Book book = findBookByTitle(title);
 

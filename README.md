@@ -121,12 +121,12 @@ Lab 5 adds exception handling and CSV persistence to the Library application. Th
 
 ### Classes added
 
-| Class | Purpose |
-|---|---|
-| `ExceptionWarmup` | Catches `NumberFormatException` and asks for the page count again |
-| `BookExceptionCheck` | Catches the `IllegalArgumentException` thrown by `Book` |
-| `PathExplorer` | Prints details of a `Path` and checks it with `Files.exists` |
-| `BookFileStore` | Saves books to CSV and rebuilds them when loading |
+| Class                | Purpose                                                           |
+|----------------------|-------------------------------------------------------------------|
+| `ExceptionWarmup`    | Catches `NumberFormatException` and asks for the page count again |
+| `BookExceptionCheck` | Catches the `IllegalArgumentException` thrown by `Book`           |
+| `PathExplorer`       | Prints details of a `Path` and checks it with `Files.exists`      |
+| `BookFileStore`      | Saves books to CSV and rebuilds them when loading                 |
 
 ### CSV format
 
@@ -140,12 +140,12 @@ Clean Code,Robert C. Martin,464,AVAILABLE
 
 ### Two-run check
 
-| | First run (no CSV) | Second run |
-|---|---|---|
-| Loaded | 0 | 2 |
-| Dune | ON_LOAN | ON_LOAN |
-| Clean Code | AVAILABLE | AVAILABLE |
-| Saved | 2 | 2 |
+|            | First run (no CSV) | Second run |
+|------------|--------------------|------------|
+| Loaded     | 0                  | 2          |
+| Dune       | ON_LOAN            | ON_LOAN    |
+| Clean Code | AVAILABLE          | AVAILABLE  |
+| Saved      | 2                  | 2          |
 
 Replacing Dune's page count with `four hundred` stops the program with a `NumberFormatException` raised from `BookFileStore.fromCsvRow`.
 
